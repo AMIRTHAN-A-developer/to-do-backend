@@ -19,6 +19,11 @@ app.use(express.json());
 app.use(cors(corsOptions));
 app.use(helmet());
 
+// Make sure the DB is connected before handling a request (needed on serverless)
+app.use(async (req, res, next) => {
+    await connectDB();
+    next();
+});
 
 
 app.use("/api/v1-route", authRoutes);
@@ -55,9 +60,17 @@ app.use((err, req, res, next) => {
 });
 
 
-connectDB().then(() => {
-    app.listen(PORT,() => {
-        console.log(`Server is Running on the PORT ${PORT}`);
-    })
-});
+// Run directly (npm start / npm run dev): start a server.
+// On Vercel this file is imported instead, and the exported app handles requests.
+if (require.main === module) {
+    connectDB()
+        .then(() => {
+            app.listen(PORT, () => {
+                console.log(`Server is Running on the PORT ${PORT}`);
+            });
+        })
+        .catch(() => process.exit(1));
+}
+
+module.exports = app;
 

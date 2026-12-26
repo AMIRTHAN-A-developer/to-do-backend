@@ -1,4 +1,4 @@
-const allowOrigins = ( process.env.VITE_BASE_URL || "http://localhost:5173").split(".").map((url) => url.trim());
+const allowOrigins = ( process.env.VITE_BASE_URL || "http://localhost:5173").split(",").map((url) => url.trim());
 
 const corsOptions = {
     origin: allowOrigins,
