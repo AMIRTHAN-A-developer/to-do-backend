@@ -59,7 +59,7 @@ const login = async ( req, res) => {
             }
         });
     } catch(err) {
-
+        throw err; // Express 5 passes this to the error handler
     }
 }
 
