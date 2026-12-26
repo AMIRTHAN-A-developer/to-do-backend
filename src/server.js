@@ -9,14 +9,17 @@ const ProjectRoutes = require('./routes/ProjectRoutes');
 const PersonalRoutes = require('./routes/personalRoutes');
 const ScheduledRoutes = require('./routes/scheduledRoutes');
 const DailyRoutes = require('./routes/dailyRoute');
+const corsOptions = require('./config/cors');
 
 const app = express();
 const PORT = process.env.PORT || 5000 ;
 
 
 app.use(express.json());
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(helmet());
+
+
 
 app.use("/api/v1-route", authRoutes);
 
